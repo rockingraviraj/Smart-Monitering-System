@@ -93,13 +93,13 @@
             <h2>Analytics</h2>
             <button id="exportBtn" class="ghost-btn small" type="button">Export CSV</button>
           </div>
-          <div class="progress-ring" aria-label="Completion percentage">
-            <svg viewBox="0 0 120 120">
-              <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
-              <circle id="ringProgress" class="ring-progress" cx="60" cy="60" r="50"></circle>
-            </svg>
-            <span id="ringLabel">0%</span>
+          <div id="statusDonut" class="status-donut" aria-label="Task status donut chart">
+            <div class="donut-hole">
+              <strong id="ringLabel">0%</strong>
+              <span>complete</span>
+            </div>
           </div>
+          <div id="statusLegend" class="legend-list"></div>
           <div id="priorityBars" class="bars"></div>
         </section>
       </section>
@@ -129,6 +129,7 @@
             <option value="oldest">Oldest</option>
             <option value="priority">Priority</option>
           </select>
+          <button id="clearFiltersBtn" class="ghost-btn small" type="button">Clear filters</button>
         </div>
         <div id="taskList" class="task-list loading">Loading tasks...</div>
       </section>

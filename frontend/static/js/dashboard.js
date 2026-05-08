@@ -21,13 +21,15 @@ const el = {
   completedTasks: document.querySelector("#completedTasks"),
   pendingTasks: document.querySelector("#pendingTasks"),
   completionPercentage: document.querySelector("#completionPercentage"),
-  ringProgress: document.querySelector("#ringProgress"),
+  statusDonut: document.querySelector("#statusDonut"),
   ringLabel: document.querySelector("#ringLabel"),
+  statusLegend: document.querySelector("#statusLegend"),
   priorityBars: document.querySelector("#priorityBars"),
   searchInput: document.querySelector("#searchInput"),
   statusFilter: document.querySelector("#statusFilter"),
   priorityFilter: document.querySelector("#priorityFilter"),
   sortSelect: document.querySelector("#sortSelect"),
+  clearFiltersBtn: document.querySelector("#clearFiltersBtn"),
   exportBtn: document.querySelector("#exportBtn"),
 };
 
@@ -129,9 +131,8 @@ function renderAnalytics() {
   el.pendingTasks.textContent = analytics.pending_tasks;
   el.completionPercentage.textContent = `${analytics.completion_percentage}%`;
 
-  const offset = 314 - (analytics.completion_percentage / 100) * 314;
-  el.ringProgress.style.strokeDashoffset = String(offset);
   el.ringLabel.textContent = `${analytics.completion_percentage}%`;
+  renderStatusDonut(analytics.status_counts, analytics.total_tasks);
 
   const max = Math.max(...Object.values(analytics.priority_counts), 1);
   el.priorityBars.innerHTML = Object.entries(analytics.priority_counts)
@@ -139,6 +140,34 @@ function renderAnalytics() {
       <div class="bar-row">
         <span>${formatStatus(label)}</span>
         <span class="bar-track"><span class="bar-fill" style="width: ${(value / max) * 100}%"></span></span>
+        <strong>${value}</strong>
+      </div>
+    `)
+    .join("");
+}
+
+function renderStatusDonut(statusCounts, total) {
+  const completed = statusCounts.completed || 0;
+  const inProgress = statusCounts.in_progress || 0;
+  const pending = statusCounts.pending || 0;
+  const completedDeg = total ? (completed / total) * 360 : 0;
+  const progressDeg = total ? ((completed + inProgress) / total) * 360 : 0;
+
+  el.statusDonut.style.background = total
+    ? `conic-gradient(var(--green) 0deg ${completedDeg}deg, var(--blue) ${completedDeg}deg ${progressDeg}deg, var(--amber) ${progressDeg}deg 360deg)`
+    : "conic-gradient(rgba(255, 255, 255, 0.1) 0deg 360deg)";
+
+  const rows = [
+    ["Completed", completed, "var(--green)"],
+    ["In Progress", inProgress, "var(--blue)"],
+    ["Pending", pending, "var(--amber)"],
+  ];
+
+  el.statusLegend.innerHTML = rows
+    .map(([label, value, color]) => `
+      <div class="legend-item">
+        <span class="legend-dot" style="background: ${color}"></span>
+        <span>${label}</span>
         <strong>${value}</strong>
       </div>
     `)
@@ -160,6 +189,13 @@ function resetForm() {
   el.priority.value = "medium";
   el.status.value = "pending";
   el.formMode.textContent = "New";
+}
+
+function resetFilters() {
+  el.searchInput.value = "";
+  el.statusFilter.value = "";
+  el.priorityFilter.value = "";
+  el.sortSelect.value = "newest";
 }
 
 function editTask(task) {
@@ -230,6 +266,10 @@ function exportCsv() {
 
 el.taskForm.addEventListener("submit", saveTask);
 el.resetFormBtn.addEventListener("click", resetForm);
+el.clearFiltersBtn.addEventListener("click", async () => {
+  resetFilters();
+  await loadTasks();
+});
 el.exportBtn.addEventListener("click", exportCsv);
 el.logoutBtn.addEventListener("click", async () => {
   await request("/api/auth/logout", { method: "POST" });
@@ -254,6 +294,8 @@ socket.on("notification", (payload) => showToast(payload.message));
 socket.on("task_update", async () => {
   await refreshData();
 });
+
+resetFilters();
 
 loadSession()
   .then(refreshData)

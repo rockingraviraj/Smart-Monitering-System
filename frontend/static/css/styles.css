@@ -374,44 +374,66 @@ textarea:focus {
   gap: 18px;
 }
 
-.progress-ring {
+.status-donut {
   position: relative;
   width: 190px;
   height: 190px;
   margin: 8px auto;
-}
-
-.progress-ring svg {
-  width: 100%;
-  height: 100%;
-  transform: rotate(-90deg);
-}
-
-.ring-bg,
-.ring-progress {
-  fill: none;
-  stroke-width: 12;
-}
-
-.ring-bg {
-  stroke: rgba(255, 255, 255, 0.08);
-}
-
-.ring-progress {
-  stroke: var(--teal);
-  stroke-linecap: round;
-  stroke-dasharray: 314;
-  stroke-dashoffset: 314;
-  transition: stroke-dashoffset 350ms ease;
-}
-
-.progress-ring span {
-  position: absolute;
-  inset: 0;
   display: grid;
   place-items: center;
+  border-radius: 50%;
+  background: conic-gradient(rgba(255, 255, 255, 0.1) 0deg 360deg);
+  box-shadow: inset 0 0 28px rgba(255, 255, 255, 0.08), 0 18px 48px rgba(0, 0, 0, 0.25);
+}
+
+.donut-hole {
+  display: grid;
+  place-items: center;
+  align-content: center;
+  width: 126px;
+  height: 126px;
+  border-radius: 50%;
+  background: var(--surface-strong);
+  text-align: center;
+}
+
+.donut-hole strong {
   font-size: 32px;
   font-weight: 900;
+}
+
+.donut-hole span {
+  color: var(--muted);
+  font-size: 12px;
+  text-transform: uppercase;
+}
+
+.legend-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.legend-item {
+  display: grid;
+  gap: 5px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.legend-item strong {
+  color: var(--text);
+  font-size: 16px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
 }
 
 .bars {
@@ -446,7 +468,7 @@ textarea:focus {
 }
 
 .filters {
-  grid-template-columns: 1fr 170px 170px 150px;
+  grid-template-columns: 1fr 170px 170px 150px 120px;
   margin: 16px 0;
 }
 
