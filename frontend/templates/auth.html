@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Tasks | Login</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body class="auth-page">
+  <main class="auth-shell">
+    <section class="auth-visual">
+      <div class="brand-mark">ST</div>
+      <h1>Smart Task Management System</h1>
+      <p>Plan work, track progress, and watch analytics update live as tasks move through your workflow.</p>
+      <div class="metric-row">
+        <span>REST APIs</span>
+        <span>PostgreSQL</span>
+        <span>WebSockets</span>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-tabs" role="tablist">
+        <button class="tab active" id="loginTab" type="button">Login</button>
+        <button class="tab" id="registerTab" type="button">Register</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <label>Email
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" placeholder="Minimum 8 characters" required>
+        </label>
+        <button class="primary-btn" type="submit">Sign in</button>
+      </form>
+
+      <form id="registerForm" class="auth-form hidden">
+        <label>Name
+          <input type="text" name="name" placeholder="Your name" minlength="2" required>
+        </label>
+        <label>Email
+          <input type="email" name="email" placeholder="you@example.com" required>
+        </label>
+        <label>Password
+          <input type="password" name="password" placeholder="Minimum 8 characters" minlength="8" required>
+        </label>
+        <button class="primary-btn" type="submit">Create account</button>
+      </form>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="{{ url_for('static', filename='js/auth.js') }}"></script>
+</body>
+</html>

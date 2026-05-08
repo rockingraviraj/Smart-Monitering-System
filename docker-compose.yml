@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: smart_tasks_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: smart_tasks
+      POSTGRES_USER: task_user
+      POSTGRES_PASSWORD: task_password
+    ports:
+      - "5432:5432"
+    volumes:
+      - smart_tasks_pgdata:/var/lib/postgresql/data
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+volumes:
+  smart_tasks_pgdata:

@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Smart Tasks | Dashboard</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="brand-mark compact">ST</span>
+        <div>
+          <strong>Smart Tasks</strong>
+          <small>Live workspace</small>
+        </div>
+      </div>
+      <nav class="side-nav">
+        <a class="active" href="#overview">Overview</a>
+        <a href="#tasks">Tasks</a>
+        <a href="#analytics">Analytics</a>
+      </nav>
+      <button id="logoutBtn" class="ghost-btn" type="button">Logout</button>
+    </aside>
+
+    <main class="workspace">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow" id="welcomeText">Task Control Center</p>
+          <h1>Dashboard</h1>
+        </div>
+        <div class="live-pill"><span></span> Live updates</div>
+      </header>
+
+      <section id="overview" class="analytics-grid">
+        <article class="stat-card">
+          <small>Total Tasks</small>
+          <strong id="totalTasks">0</strong>
+        </article>
+        <article class="stat-card">
+          <small>Completed</small>
+          <strong id="completedTasks">0</strong>
+        </article>
+        <article class="stat-card">
+          <small>Pending</small>
+          <strong id="pendingTasks">0</strong>
+        </article>
+        <article class="stat-card">
+          <small>Completion</small>
+          <strong id="completionPercentage">0%</strong>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <form id="taskForm" class="task-composer">
+          <div class="section-heading">
+            <h2>Add task</h2>
+            <span id="formMode">New</span>
+          </div>
+          <input type="hidden" id="taskId">
+          <label>Title
+            <input id="title" type="text" maxlength="180" placeholder="Prepare project demo" required>
+          </label>
+          <label>Description
+            <textarea id="description" rows="5" placeholder="Add context, acceptance criteria, or next steps" required></textarea>
+          </label>
+          <div class="form-row">
+            <label>Priority
+              <select id="priority">
+                <option value="low">Low</option>
+                <option value="medium" selected>Medium</option>
+                <option value="high">High</option>
+                <option value="urgent">Urgent</option>
+              </select>
+            </label>
+            <label>Status
+              <select id="status">
+                <option value="pending" selected>Pending</option>
+                <option value="in_progress">In Progress</option>
+                <option value="completed">Completed</option>
+              </select>
+            </label>
+          </div>
+          <div class="button-row">
+            <button class="primary-btn" type="submit">Save task</button>
+            <button id="resetFormBtn" class="ghost-btn" type="button">Clear</button>
+          </div>
+        </form>
+
+        <section id="analytics" class="analytics-panel">
+          <div class="section-heading">
+            <h2>Analytics</h2>
+            <button id="exportBtn" class="ghost-btn small" type="button">Export CSV</button>
+          </div>
+          <div class="progress-ring" aria-label="Completion percentage">
+            <svg viewBox="0 0 120 120">
+              <circle class="ring-bg" cx="60" cy="60" r="50"></circle>
+              <circle id="ringProgress" class="ring-progress" cx="60" cy="60" r="50"></circle>
+            </svg>
+            <span id="ringLabel">0%</span>
+          </div>
+          <div id="priorityBars" class="bars"></div>
+        </section>
+      </section>
+
+      <section id="tasks" class="task-board">
+        <div class="section-heading">
+          <h2>Task list</h2>
+          <span id="taskCountLabel">0 items</span>
+        </div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search tasks">
+          <select id="statusFilter">
+            <option value="">All status</option>
+            <option value="pending">Pending</option>
+            <option value="in_progress">In Progress</option>
+            <option value="completed">Completed</option>
+          </select>
+          <select id="priorityFilter">
+            <option value="">All priority</option>
+            <option value="urgent">Urgent</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="sortSelect">
+            <option value="newest">Newest</option>
+            <option value="oldest">Oldest</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
+        <div id="taskList" class="task-list loading">Loading tasks...</div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast" class="toast" aria-live="polite"></div>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="{{ url_for('static', filename='js/dashboard.js') }}"></script>
+</body>
+</html>
